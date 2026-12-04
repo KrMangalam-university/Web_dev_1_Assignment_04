@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment 4</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background-color: black;
+        color: white;
+      }
+
+      h1 {
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Quiz Game</h1>
+    <p>Open the console (F12), type runQuiz() and press Enter.</p>
+    <p>There are 5 questions. Each carries 1 mark.</p>
+
+    <script>
+      const quizQuestions = [
+        {
+          question:
+            "Which keyword declares a variable that cannot be reassigned?",
+          answer: "const",
+        },
+        {
+          question: "Which loop always runs at least once?",
+          answer: "do while",
+        },
+        {
+          question: "What is the index of the first element in an array?",
+          answer: "0",
+        },
+        {
+          question: "Which method removes the last element of an array?",
+          answer: "pop",
+        },
+        {
+          question: "What does CSS stand for?",
+          answer: "cascading style sheets",
+        },
+      ];
+
+      function runQuiz() {
+        let score = 0;
+
+        for (let i = 0; i < quizQuestions.length; i++) {
+          let userAnswer = prompt(quizQuestions[i].question);
+
+          if (userAnswer === null) {
+            alert("Quiz cancelled!");
+            return;
+          }
+
+          userAnswer = userAnswer.toLowerCase().trim();
+
+          if (userAnswer === quizQuestions[i].answer) {
+            score++;
+            alert("Correct Answer!");
+          } else {
+            alert(
+              "Wrong Answer! Correct answer is: " + quizQuestions[i].answer,
+            );
+          }
+        }
+
+        const percentage = ((score / quizQuestions.length) * 100).toFixed(2);
+        const result =
+          "Quiz Completed!\n" +
+          "Marks obtained: " +
+          score +
+          "/" +
+          quizQuestions.length +
+          "\n" +
+          "Percentage: " +
+          percentage +
+          "%";
+
+        alert(result);
+        console.log(result);
+      }
+    </script>
+  </body>
+</html>
